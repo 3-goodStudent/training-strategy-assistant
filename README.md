@@ -1,6 +1,6 @@
 # Training Strategy Assistant
 
-![teaser](progress.png)
+![teaser](hero.svg)
 
 Training Strategy Assistant is a CLI tool for diagnosing model training problems and planning the smallest useful experiments from logs, configs, and code.
 
@@ -46,8 +46,8 @@ The intended workflow is:
 
 ## What it is
 
-- A lightweight single-file training sandbox in `train.py`
-- A fixed evaluation and data-prep harness in `prepare.py`
+- A lightweight local training sandbox in `sandbox/train.py`
+- A fixed local evaluation and data-prep harness in `sandbox/prepare.py`
 - An agent operating guide in `program.md`
 - A multi-command `tsa` CLI for packaging and inspecting cases
 - A local experiment log in `results.tsv`
@@ -98,16 +98,16 @@ The CLI is exposed as:
 uv run tsa --help
 ```
 
-Prepare the local data and tokenizer cache:
+Prepare the local sandbox data and tokenizer cache:
 
 ```bash
-uv run prepare.py
+uv run sandbox/prepare.py
 ```
 
 Run a short local experiment:
 
 ```bash
-uv run train.py
+uv run sandbox/train.py
 ```
 
 The default cache location is `~/.cache/training-strategy-assistant`.
@@ -207,8 +207,7 @@ A good assistant response should look like:
 ## Project structure
 
 ```text
-prepare.py      one-time data prep and fixed evaluation utilities
-train.py        compact training rig for short strategy experiments
+sandbox/        optional short-run local training rig
 program.md      operating guide for the assistant
 scripts/        helper scripts for packaging cases
 examples/       sample case bundles for real training problems
@@ -226,7 +225,7 @@ pyproject.toml  dependencies and project metadata
 
 ## Current status
 
-This is an early independent project scaffold derived from the same family of ideas as `autoresearch`, but repurposed for practical training strategy assistance.
+This is an early CLI product scaffold for practical training strategy diagnosis and experiment planning.
 
 ## License
 

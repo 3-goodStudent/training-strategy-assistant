@@ -72,7 +72,7 @@ For every task, follow this order:
 
 ### Mode A: Direct use inside this repo
 
-Use the bundled short-run training rig when the human wants to test training strategy ideas locally. You may edit `train.py` and run short experiments here.
+Use the bundled short-run training rig when the human wants to test training strategy ideas locally. You may edit `sandbox/train.py` and run short experiments here.
 
 ### Mode B: Advisor for another project
 
@@ -109,13 +109,13 @@ uv sync
 Prepare the local data and tokenizer:
 
 ```bash
-uv run prepare.py
+uv run sandbox/prepare.py
 ```
 
 Run a short local experiment:
 
 ```bash
-uv run train.py
+uv run sandbox/train.py
 ```
 
 ## Logging
