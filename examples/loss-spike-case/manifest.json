@@ -1,0 +1,15 @@
+{
+  "goal": "Reduce recurrent loss spikes after warmup without lowering throughput by more than 5%.",
+  "files": {
+    "logs": [
+      "files/train.log"
+    ],
+    "configs": [
+      "files/config.yaml"
+    ],
+    "code": [
+      "files/train.py"
+    ],
+    "notes": "files/observations.md"
+  }
+}

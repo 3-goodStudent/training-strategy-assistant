@@ -1,0 +1,5 @@
+- Baseline run is stable for roughly the first 300 steps.
+- Loss spikes appear after the scheduler reaches peak LR.
+- GPU memory headroom is about 20%, so the issue does not look like OOM or fragmentation.
+- Gradient clipping is currently disabled.
+- Effective batch size is larger than in previous stable runs.

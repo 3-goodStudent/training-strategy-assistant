@@ -1,0 +1,10 @@
+step 000120 | loss: 2.481 | lr: 0.00080 | grad_norm: 0.91 | tok/sec: 138220
+step 000160 | loss: 2.301 | lr: 0.00097 | grad_norm: 1.04 | tok/sec: 138105
+step 000200 | loss: 2.214 | lr: 0.00110 | grad_norm: 1.21 | tok/sec: 137844
+step 000240 | loss: 2.198 | lr: 0.00120 | grad_norm: 1.44 | tok/sec: 137892
+step 000280 | loss: 2.173 | lr: 0.00120 | grad_norm: 1.91 | tok/sec: 137965
+step 000320 | loss: 2.441 | lr: 0.00120 | grad_norm: 4.87 | tok/sec: 137731
+step 000360 | loss: 2.612 | lr: 0.00120 | grad_norm: 5.44 | tok/sec: 137804
+step 000400 | loss: 2.287 | lr: 0.00119 | grad_norm: 2.77 | tok/sec: 137955
+step 000440 | loss: 2.531 | lr: 0.00118 | grad_norm: 5.16 | tok/sec: 137889
+eval step 000440 | val_loss: 2.421

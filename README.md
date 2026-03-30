@@ -102,6 +102,8 @@ This creates:
 - `files/`: copied evidence files
 - `manifest.json`: machine-readable metadata
 
+See [`examples/loss-spike-case/CASE.md`](/Users/lyh/training-strategy-assistant/examples/loss-spike-case/CASE.md) for a concrete example bundle.
+
 ## How to use the assistant
 
 Open this repository with your coding agent and point it to `program.md`. A good prompt looks like:
@@ -169,6 +171,7 @@ prepare.py      one-time data prep and fixed evaluation utilities
 train.py        compact training rig for short strategy experiments
 program.md      operating guide for the assistant
 scripts/        helper scripts for packaging cases
+examples/       sample case bundles for real training problems
 results.tsv     optional log of local experiments
 pyproject.toml  dependencies and project metadata
 ```
@@ -184,3 +187,7 @@ pyproject.toml  dependencies and project metadata
 ## Current status
 
 This is an early independent project scaffold derived from the same family of ideas as `autoresearch`, but repurposed for practical training strategy assistance.
+
+## License
+
+MIT. See [`LICENSE`](/Users/lyh/training-strategy-assistant/LICENSE).
