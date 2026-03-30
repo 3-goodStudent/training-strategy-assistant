@@ -70,6 +70,12 @@ Install dependencies:
 uv sync
 ```
 
+The CLI is exposed as:
+
+```bash
+uv run tsa --help
+```
+
 Prepare the local data and tokenizer cache:
 
 ```bash
@@ -87,7 +93,7 @@ The default cache location is `~/.cache/training-strategy-assistant`.
 Build a case bundle from a real training issue:
 
 ```bash
-python3 scripts/build_case.py \
+uv run tsa init-case \
   --goal "stabilize early training and reduce loss spikes" \
   --log /path/to/train.log \
   --config /path/to/config.yaml \
@@ -103,6 +109,18 @@ This creates:
 - `manifest.json`: machine-readable metadata
 
 See [`examples/loss-spike-case/CASE.md`](/Users/lyh/training-strategy-assistant/examples/loss-spike-case/CASE.md) for a concrete example bundle.
+
+Inspect a bundle:
+
+```bash
+uv run tsa inspect-case cases/loss-spike-001
+```
+
+Print a ready-to-paste assistant prompt:
+
+```bash
+uv run tsa prompt cases/loss-spike-001
+```
 
 ## How to use the assistant
 
@@ -132,7 +150,7 @@ Suppose your own project shows a pattern like this:
 You package the case:
 
 ```bash
-python3 scripts/build_case.py \
+uv run tsa init-case \
   --goal "reduce recurrent loss spikes after warmup" \
   --log ~/runs/exp17/train.log \
   --config ~/runs/exp17/config.yaml \
