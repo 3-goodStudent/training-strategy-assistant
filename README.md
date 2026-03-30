@@ -12,11 +12,22 @@ This project is intentionally different from an endless benchmark-chasing loop. 
 - whether throughput or memory is the real bottleneck
 - which 1 to 3 experiments are worth running next
 
+## Product workflow
+
+The intended workflow is:
+
+1. collect the evidence for one concrete training problem
+2. package it into a compact case bundle
+3. ask the assistant to diagnose the issue
+4. run only the smallest justified experiment set
+5. keep the result summary with the case
+
 ## What it is
 
 - A lightweight single-file training sandbox in `train.py`
 - A fixed evaluation and data-prep harness in `prepare.py`
 - An agent operating guide in `program.md`
+- A small CLI in `scripts/build_case.py` for packaging logs and configs
 - A local experiment log in `results.tsv`
 
 The current default training rig is still a compact GPT pretraining setup on one device, because that makes strategy experiments cheap and comparable. But the working style is now centered on diagnosis and targeted optimization, not open-ended search.
@@ -73,6 +84,24 @@ uv run train.py
 
 The default cache location is `~/.cache/training-strategy-assistant`.
 
+Build a case bundle from a real training issue:
+
+```bash
+python3 scripts/build_case.py \
+  --goal "stabilize early training and reduce loss spikes" \
+  --log /path/to/train.log \
+  --config /path/to/config.yaml \
+  --code /path/to/train.py \
+  --notes /path/to/notes.md \
+  --outdir cases/loss-spike-001
+```
+
+This creates:
+
+- `CASE.md`: a compact handoff document for the assistant
+- `files/`: copied evidence files
+- `manifest.json`: machine-readable metadata
+
 ## How to use the assistant
 
 Open this repository with your coding agent and point it to `program.md`. A good prompt looks like:
@@ -89,12 +118,57 @@ The expected workflow is:
 4. Run only justified experiments
 5. Summarize what should be kept or discarded
 
+## Example: real training issue
+
+Suppose your own project shows a pattern like this:
+
+- loss drops for the first few hundred steps
+- then spikes every few hundred updates
+- validation stops improving
+- GPU memory is fine, so the issue probably is not OOM pressure
+
+You package the case:
+
+```bash
+python3 scripts/build_case.py \
+  --goal "reduce recurrent loss spikes after warmup" \
+  --log ~/runs/exp17/train.log \
+  --config ~/runs/exp17/config.yaml \
+  --code ~/src/my_model/train.py \
+  --notes ~/runs/exp17/observations.md \
+  --outdir cases/exp17-loss-spikes
+```
+
+Then open `cases/exp17-loss-spikes/CASE.md` and prompt your agent:
+
+```text
+Read program.md and this CASE.md. Diagnose the most likely cause of the loss spikes, propose at most 3 targeted experiments, and explain what evidence would confirm or reject each one.
+```
+
+A good assistant response should look like:
+
+1. Diagnosis
+   Example: warmup is too short and optimizer LR stays too high for the effective batch size.
+2. Proposed experiments
+   Example:
+   - increase warmup from 200 to 1,000 steps
+   - lower peak LR by 15%
+   - keep all else fixed
+3. Result
+   Example after running:
+   - spikes are reduced
+   - validation improves slightly
+   - throughput unchanged
+4. Recommendation
+   Example: keep longer warmup, discard unrelated architecture changes, then test gradient clipping only if spikes remain.
+
 ## Project structure
 
 ```text
 prepare.py      one-time data prep and fixed evaluation utilities
 train.py        compact training rig for short strategy experiments
 program.md      operating guide for the assistant
+scripts/        helper scripts for packaging cases
 results.tsv     optional log of local experiments
 pyproject.toml  dependencies and project metadata
 ```
