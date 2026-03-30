@@ -2,15 +2,37 @@
 
 ![teaser](progress.png)
 
-Training Strategy Assistant is a small local research rig for diagnosing and improving model training behavior. It is designed for problem-driven work: you bring a concrete training issue, the assistant reads the relevant code and logs, proposes a compact experiment plan, runs only the most useful experiments, and summarizes what the evidence supports.
+Training Strategy Assistant is a CLI tool for diagnosing model training problems and planning the smallest useful experiments from logs, configs, and code.
 
-This project is intentionally different from an endless benchmark-chasing loop. The objective is not to blindly run trial after trial. The objective is to help with real training questions such as:
+It is not an endless auto-tuning loop. It is a problem-driven assistant for real training workflows.
 
-- why loss is not going down
-- why validation is plateauing
-- whether the learning rate schedule is wrong
-- whether throughput or memory is the real bottleneck
-- which 1 to 3 experiments are worth running next
+Use it to diagnose:
+
+- loss that does not go down
+- validation that plateaus or regresses
+- learning rate schedules that look wrong
+- throughput or memory bottlenecks
+- the next 1 to 3 experiments worth running
+
+Core capabilities:
+
+- package a training issue into a compact case bundle
+- inspect the evidence in a consistent format
+- generate a ready-to-use agent prompt for diagnosis and experiment planning
+
+Minimal quick start:
+
+```bash
+uv sync
+uv run tsa --help
+uv run tsa init-case --goal "stabilize training" --log /path/to/train.log --outdir cases/my-case
+```
+
+## Who It Is For
+
+- researchers debugging unstable or inefficient training runs
+- ML engineers who want structured experiment planning instead of blind tuning
+- agent-first workflows where logs, configs, and code need to be packaged into a reproducible handoff
 
 ## Product workflow
 
@@ -27,7 +49,7 @@ The intended workflow is:
 - A lightweight single-file training sandbox in `train.py`
 - A fixed evaluation and data-prep harness in `prepare.py`
 - An agent operating guide in `program.md`
-- A small CLI in `scripts/build_case.py` for packaging logs and configs
+- A multi-command `tsa` CLI for packaging and inspecting cases
 - A local experiment log in `results.tsv`
 
 The current default training rig is still a compact GPT pretraining setup on one device, because that makes strategy experiments cheap and comparable. But the working style is now centered on diagnosis and targeted optimization, not open-ended search.
